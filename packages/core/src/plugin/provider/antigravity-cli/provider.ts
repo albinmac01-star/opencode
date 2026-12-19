@@ -61,22 +61,13 @@ export const register = Effect.fn("AntigravityCLIProvider.register")(function* (
 
 function toModel(id: string, name: string): Model.Info {
   return {
-    id: Model.ID.make(id),
-    providerID: ID,
+    ...Model.Info.default(ID, Model.ID.make(id)),
     name,
-    capabilities: {
-      input: { text: true, image: false, audio: false, video: false, pdf: false },
-      output: { text: true, reasoning: true, tool: false },
-      temperature: false,
-      attachments: false,
-      interleaved: false,
-    },
     limit: {
       context: 200_000,
       output: 32_768,
     },
-    cost: { input: 0, output: 0, cache: { read: 0, write: 0 } },
-    release: "",
-    status: "active",
-  } as Model.Info
+    capabilities: { tools: false, input: ["text"], output: ["text"] },
+    cost: [],
+  }
 }
